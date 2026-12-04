@@ -615,3 +615,67 @@ body { background: linear-gradient(180deg, #FFEEF3 0, #FFFFFF 900px) no-repeat, 
   content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw);
   background: var(--paper);
 }
+
+/* ---------- Ampliar foto ---------- */
+.modal__stage img:not(.bg) { cursor: zoom-in; }
+.stage-zoom {
+  position: absolute; z-index: 2; right: 1rem; bottom: 1rem;
+  display: inline-flex; align-items: center; gap: .4rem;
+  height: 2.6rem; padding: 0 1rem 0 .8rem; border: 0; border-radius: 999px;
+  background: #fff; color: var(--ink); font-size: .82rem; font-weight: 600;
+  box-shadow: var(--shadow-soft);
+  transition: transform .4s var(--ease), background-color .3s var(--ease);
+}
+.stage-zoom i { font-size: 1.15rem; }
+.stage-zoom:hover { background: var(--pink); transform: scale(1.04); }
+.stage-zoom:active { transform: scale(.96); }
+
+.zoom {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: rgba(30, 20, 24, .96); color: #fff;
+  overflow: hidden;
+}
+.zoom::backdrop { background: rgba(30, 20, 24, .96); }
+.zoom[open] { animation: fadeIn .35s var(--ease); }
+.zoom__stage {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+  padding: 4.5rem 1rem 6rem;
+}
+.zoom__stage img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto;
+  border-radius: .5rem;
+  transform-origin: center center;
+  transition: transform .45s var(--ease);
+  cursor: zoom-in;
+  will-change: transform;
+}
+.zoom.is-zoomed .zoom__stage img { cursor: grab; }
+.zoom.is-dragging .zoom__stage img { transition: none; cursor: grabbing; }
+.zoom__btn {
+  width: 3rem; height: 3rem; border: 0; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.3rem;
+  background: rgba(255, 255, 255, .14); color: #fff;
+  transition: background-color .3s var(--ease), transform .3s var(--ease);
+}
+.zoom__btn:hover { background: var(--pink); color: var(--ink); }
+.zoom__btn:active { transform: scale(.94); }
+.zoom__btn:disabled { opacity: .35; pointer-events: none; }
+.zoom__close { position: absolute; z-index: 2; top: max(1rem, env(safe-area-inset-top)); right: 1rem; }
+.zoom__bar {
+  position: absolute; z-index: 2; left: 50%; bottom: max(1.25rem, env(safe-area-inset-bottom)); translate: -50% 0;
+  display: flex; align-items: center; gap: .5rem;
+  padding: .4rem; border-radius: 999px; background: rgba(0, 0, 0, .35);
+}
+.zoom__count { min-width: 3.5rem; text-align: center; font-size: .85rem; font-weight: 600; }
+.zoom__hint {
+  position: absolute; z-index: 2; top: max(1.6rem, env(safe-area-inset-top)); left: 1.25rem; right: 4.5rem; margin: 0;
+  font-size: .82rem; color: rgba(255, 255, 255, .8);
+}
+.zoom.single #zPrev, .zoom.single #zNext { display: none; }
+
+/* El menú móvil oculto nunca debe tapar la página */
+.menu[hidden] { display: none !important; }
+.menu:not(.is-open) { pointer-events: none; }

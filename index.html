@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <link rel="preload" as="image" href="img/vestido-camisero-rosa-1-sm.webp">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <a class="skip" href="#catalogo">Saltar al catálogo</a>
@@ -268,6 +268,9 @@
           <button class="stage-nav stage-nav--prev" id="mPrev" aria-label="Foto anterior"><i class="ph-light ph-caret-left" aria-hidden="true"></i></button>
           <button class="stage-nav stage-nav--next" id="mNext" aria-label="Foto siguiente"><i class="ph-light ph-caret-right" aria-hidden="true"></i></button>
           <span class="stage-count" id="mCount"></span>
+          <button class="stage-zoom" id="mZoom" type="button" aria-label="Ver foto en grande">
+            <i class="ph-light ph-magnifying-glass-plus" aria-hidden="true"></i><span>Ampliar</span>
+          </button>
         </div>
         <div class="modal__thumbs" id="mThumbs"></div>
       </div>
@@ -277,7 +280,7 @@
         <p class="modal__ref" id="mRef"></p>
         <p class="modal__desc" id="mDesc"></p>
         <ul class="chips" id="mTags"></ul>
-        <a class="btn btn--wa btn--block" id="mWa" href="#" target="_blank" rel="noopener">
+        <a class="btn btn--wa btn--block" id="mWa" data-wa="general" href="#" target="_blank" rel="noopener">
           <span>Consultar por WhatsApp</span>
           <span class="btn__icon"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i></span>
         </a>
@@ -290,9 +293,25 @@
     </div>
   </dialog>
 
+  <!-- Visor de foto ampliada -->
+  <dialog class="zoom" id="zoom" aria-label="Foto ampliada">
+    <div class="zoom__stage" id="zStage">
+      <img id="zImg" alt="" draggable="false">
+    </div>
+    <button class="zoom__btn zoom__close" id="zClose" type="button" aria-label="Cerrar foto ampliada"><i class="ph-light ph-x" aria-hidden="true"></i></button>
+    <div class="zoom__bar">
+      <button class="zoom__btn" id="zPrev" type="button" aria-label="Foto anterior"><i class="ph-light ph-caret-left" aria-hidden="true"></i></button>
+      <button class="zoom__btn" id="zOut" type="button" aria-label="Alejar"><i class="ph-light ph-magnifying-glass-minus" aria-hidden="true"></i></button>
+      <span class="zoom__count" id="zCount"></span>
+      <button class="zoom__btn" id="zIn" type="button" aria-label="Acercar"><i class="ph-light ph-magnifying-glass-plus" aria-hidden="true"></i></button>
+      <button class="zoom__btn" id="zNext" type="button" aria-label="Foto siguiente"><i class="ph-light ph-caret-right" aria-hidden="true"></i></button>
+    </div>
+    <p class="zoom__hint" id="zHint">Toca la foto para acercar · arrastra para mover</p>
+  </dialog>
+
   <div class="grain" aria-hidden="true"></div>
 
-  <script src="products.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="products.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

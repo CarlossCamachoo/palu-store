@@ -23,8 +23,9 @@
   /* ---------- WhatsApp ---------- */
   const waLink = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
   const generalMsg = () => "Hola PALU STORE, vi su catálogo y quiero más información.";
+  const SITE_URL = "https://carlosscamachoo.github.io/palu-store/";
   const productMsg = (p) =>
-    `Hola PALU STORE, me interesa esta prenda del catálogo:\n*${p.name}* (Ref. ${p.ref})\n¿Me confirmas precio, tallas y colores disponibles?`;
+    `Hola PALU STORE, me interesa esta prenda del catálogo:\n*${p.name}* (Ref. ${p.ref})\n${SITE_URL}#${p.ref.toLowerCase()}\n¿Me confirmas precio, tallas y colores disponibles?`;
   const store = {
     get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } },
